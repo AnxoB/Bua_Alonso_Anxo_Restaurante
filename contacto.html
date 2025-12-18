@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Buena Burguer — Contacto</title>
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos específicos -->
+  <link rel="stylesheet" href="contacto.css">
+</head>
+<body>
+  <!-- Header inyectado -->
+  <div id="header-fragment"></div>
+
+  <main>
+    <section class="page-title">
+      <div class="title-inner">
+        <h1>Contacto</h1>
+      </div>
+    </section>
+
+    <section class="contact-form-section">
+      <form id="contactForm" class="contact-form" novalidate>
+        <label for="name">Nombre</label>
+        <input id="name" name="name" type="text" placeholder="Tu nombre" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="tu@ejemplo.com" required>
+
+        <label for="message">Mensaje</label>
+        <textarea id="message" name="message" rows="6" placeholder="Escribe tu mensaje..." required></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Enviar mensaje</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="contact-info">
+      <div class="contact-grid">
+        <div class="where">
+          <h3>Donde estamos</h3>
+          <div class="map-placeholder">
+            <!-- Puedes sustituir por un iframe de Google Maps si quieres -->
+            <img src="img/contacto/maps 1.png" alt="Mapa La Buena Burguer">
+          </div>
+        </div>
+
+        <div class="direct-contact">
+          <h3>Contacto Directo</h3>
+          <div class="direct-list">
+            <div class="direct-item">Teléfono: <strong>+34 900 000 000</strong></div>
+            <div class="direct-item">Email: <strong>info@labuenaburguer.example</strong></div>
+            <div class="direct-item">Dirección: <strong>C/ Ejemplo 12, Ciudad</strong></div>
+            <div class="direct-item">Horario: <strong>Lun-Dom 12:00 - 23:00</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer inyectado -->
+  <div id="footer-fragment"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

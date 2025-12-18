@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Buena Burguer — Mensaje enviado</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="contacto-resultado.css">
+</head>
+<body>
+  <div id="header-fragment"></div>
+
+  <main>
+    <section class="result-wrap">
+      <div class="result-inner">
+        <div class="result-title"><h1>Gracias por tu mensaje</h1></div>
+        <p class="lead">Recibirás un correo electrónico con la respuesta a tu consulta.</p>
+
+        <div class="result-actions">
+          <a class="btn primary" href="index.html">Volver a inicio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-fragment"></div>
+
+  <script src="script.js"></script>
+  <script>
+    // opcional: mostrar nombre enviado (si quieres). Lee desde sessionStorage
+    (function showSender() {
+      try {
+        const name = sessionStorage.getItem('contact_name');
+        if (name) {
+          const lead = document.querySelector('.lead');
+          if (lead) lead.textContent = `Recibirás un correo electrónico con la respuesta a tu consulta, ${name}.`;
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

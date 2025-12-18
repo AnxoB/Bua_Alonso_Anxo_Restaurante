@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Buena Burguer — Nosotros</title>
+
+  <!-- Fuentes: Lato para textos, Alfa Slab One para títulos -->
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos específicos de esta vista -->
+  <link rel="stylesheet" href="nosotros.css">
+</head>
+<body>
+  <!-- Header (se cargará dinámicamente desde header.html) -->
+  <div id="header-fragment"></div>
+
+  <!-- Hero / Video placeholder -->
+  <section class="hero-video" aria-label="Video">
+    <div class="video-wrap">
+      <video id="aboutVideo" class="about-video" controls playsinline preload="metadata" poster="img/inicio/video-poster.jpg">
+        <source src="video/videorestaurante.mp4" type="video/mp4">
+        Tu navegador no soporta la etiqueta vídeo.
+      </video>
+    </div>
+  </section>
+
+  <main>
+    <section class="nosotros-grid">
+      <div class="card card-image-large">
+        <img src="img/nosotros/nosotros1.png" alt="Nuestro local">
+      </div>
+
+      <div class="card card-text-cta">
+        <h2>Desde 1990 ofreciendo la mejor versión</h2>
+        <p class="desc">A lo largo de estos 35 años hemos sido siempre el referente en burguer de calidad del lugar. Con un local espacioso y cómodo para que disfrutes de tu comida o cena.</p>
+        <a class="btn primary" href="index.html">Visítanos</a>
+      </div>
+
+      <div class="card card-text-plain">
+        <h3>El corazón de la Buena Burguer</h3>
+        <p class="desc">Todo lo que llega a tu mesa empieza aquí. Para nosotros, el secreto de 'La Buena Burguer' no es solo uno: es la suma de un equipo apasionado, el respeto por la materia prima y el cariño por la cocina tradicional.</p>
+      </div>
+
+      <div class="card card-image-small">
+        <img src="img/nosotros/nosotros2.png" alt="Nuestra cocina">
+      </div>
+
+      <div class="card card-image-small">
+        <img src="img/nosotros/nosotros3.png" alt="Ingredientes">
+      </div>
+
+      <div class="card card-text-plain">
+        <h3>Siempre los mejores ingredientes</h3>
+        <p class="desc">Cada plato se prepara al momento, con ingredientes frescos y la experiencia de unas manos que saben cómo darte el mejor sabor. Seleccionamos desde la carne de proximidad hasta las verduras recién recolectadas.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (se cargará dinámicamente desde footer.html) -->
+  <div id="footer-fragment"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

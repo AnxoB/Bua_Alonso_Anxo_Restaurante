@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Buena Burguer — Inicio</title>
+
+  <!-- Fuentes: Lato para textos, Alfa Slab One para títulos -->
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Header (se cargará dinámicamente desde header.html) -->
+  <div id="header-fragment"></div>
+
+  <!-- Hero imagen (banner) -->
+  <section class="hero" aria-hidden="true"></section>
+
+  <!-- Contenido principal -->
+  <main>
+    <!-- Intro con imagen grande y texto CTA -->
+    <section class="intro">
+      <div class="intro-inner">
+        <div class="intro-image">
+          <img src="img/inicio/hamburguesainicio.jpg" alt="Hamburguesa deliciosa">
+        </div>
+        <div class="intro-text">
+          <h1>¿Quieres darte un capricho?</h1>
+          <p class="lead">Visita nuestro local y deleitate con los mejores platos del lugar.</p>
+          <!-- Cambiado a enlace a nosotros.html tal y como pediste -->
+          <a class="btn primary" href="nosotros.html">Visítanos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección: especialidades -->
+    <section class="specialties">
+      <h2>Prueba las distintas especialidades</h2>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-image">
+            <img src="/img/inicio/hamburguesas.png" alt="Hamburguesa">
+          </div>
+          <h3>Hamburguesas</h3>
+          <p>Nuestras hamburguesas clásicas y gourmet llevan carne de vacuno de primera.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-image">
+            <img src="img/inicio/perritos.png" alt="Perritos">
+          </div>
+          <h3>Perritos</h3>
+          <p>Prueba nuestros deliciosos perritos acompañados de nuestras ricas salsas.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-image">
+            <img src="img/inicio/plato1.png" alt="Platos combinados">
+          </div>
+          <h3>Platos Combinados</h3>
+          <p>Una selección de platos combinados que se adaptan a todos los gustos.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-image">
+            <img src="img/inicio/plato2.png" alt="Mister">
+          </div>
+          <h3>Mister</h3>
+          <p>Disfruta de las especialidades Mister; seguro que repetirás alguna de ellas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Banner de reparto -->
+    <section class="delivery">
+      <div class="delivery-inner">
+        <div class="delivery-illustration">
+          <img src="img/reparto.png" alt="Repartidor en moto">
+        </div>
+        <div class="delivery-text">
+          <p>Si quieres que te enviemos el pedido a casa, no hay problema. En cuestión de minutos podrás disfrutar de tu menú.</p>
+          <a class="btn secondary" href="pedidos.html">Pide aquí</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (se cargará dinámicamente desde footer.html) -->
+  <div id="footer-fragment"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

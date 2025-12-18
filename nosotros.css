@@ -1,0 +1,262 @@
+/* Nosotros: estilos específicos, usando los colores y tipografías que me diste */
+
+/* Variables de color y tipografías */
+:root{
+  --header-footer-bg: #432815;    /* header/footer background */
+  --page-bg: #D79423;             /* amarillo de la página */
+  --delivery-card-bg: #ECBC73;    /* (no usado aquí pero mantenido) */
+  --text-color: #432815;          /* color texto normal */
+  --button-bg: #8F2F20;           /* fondo botones */
+  --button-text: #D79423;         /* texto en botones y header/footer */
+  --cream-card: #EFE2C9;          /* fondo claro para tarjetas de texto */
+}
+
+/* Reset y base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--text-color);
+  background:var(--page-bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Header */
+.site-header{
+  background:var(--header-footer-bg);
+  color:var(--button-text);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.header-inner{
+  max-width:1100px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 20px;
+}
+.logo img{
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid var(--button-text);
+  background:var(--button-text);
+}
+
+/* Navegación */
+.main-nav{display:flex;align-items:center;gap:10px}
+.nav-toggle{
+  display:none;
+  background:transparent;
+  color:var(--button-text);
+  border:0;
+  font-size:22px;
+}
+.nav-list{
+  display:flex;
+  list-style:none;
+  gap:26px;
+  margin:0;
+  padding:0;
+}
+.nav-list a{
+  color:var(--button-text);
+  text-decoration:none;
+  font-weight:700;
+  letter-spacing:0.01em;
+  font-family: "Lato", sans-serif;
+}
+.nav-list a.is-active{
+  /* estilo visible para el enlace activo */
+  text-decoration:underline;
+  text-underline-offset:6px;
+}
+.nav-list a:hover{opacity:0.9}
+
+/* Hero / video */
+.hero-video{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:24px 0;
+  background: #D79423; /* gris claro del ejemplo, no cambiar */
+}
+.video-wrap{
+  max-width:1100px;
+  width:100%;
+  padding:12px;
+}
+.about-video{
+  width:100%;
+  height:420px;
+  background:#ddd;
+  border-radius:6px;
+  object-fit:cover;
+}
+
+/* Contenedor principal con layout tipo grid alternado */
+/* Ajustes clave: grid-auto-rows para que cada fila tenga la misma altura y align-items:stretch */
+.nosotros-grid{
+  max-width:1100px;
+  margin:30px auto 60px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:28px;
+  padding:0 20px;
+  align-items:stretch;        /* important: estira cada celda al alto de la fila */
+  grid-auto-rows: 1fr;        /* importante: filas con altura uniforme */
+}
+
+/* Tarjetas (imagenes y textos con esquinas redondeadas grandes) */
+/* Ahora .card ocupa toda la altura de la celda y es un flex container */
+.card{
+  background:transparent;
+  padding:0;
+  border-radius:36px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  height:100%;                /* ocupa la altura de la fila (gracias a grid-auto-rows:1fr) */
+}
+
+/* Imagen grande con esquinas redondeadas (a la izquierda) */
+/* Convertimos los contenedores de imagen en flex items que ocupan su parte de la tarjeta */
+.card-image-large,
+.card-image-small {
+  /* permitimos que el contenedor de imagen crezca para rellenar la tarjeta si hace falta */
+  flex: 1 1 auto;
+  min-height: 1px; /* necesario para que los flex items se comporten correctamente en algunos navegadores */
+  border-radius:36px;
+  overflow:hidden;
+  display:block;
+}
+
+.card-image-large img,
+.card-image-small img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;           /* cubrir el contenedor sin deformar */
+}
+
+/* Ajustes específicos de tamaño visual (puedes variar min-height si quieres) */
+.card-image-large{
+  /* se mantiene visualmente grande por defecto, pero ahora es flexible */
+  min-height: 300px;
+}
+.card-image-small{
+  min-height: 220px;
+}
+
+/* Diferentes estilos para imágenes y tarjetas de texto */
+
+/* Tarjeta de texto CTA (fondo claro) */
+/* Hacemos que el bloque de texto también sea flex para distribuir su contenido verticalmente */
+.card-text-cta{
+  background:var(--cream-card);
+  padding:36px;
+  border-radius:36px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  text-align:left;
+  flex: 1 1 auto; /* permitirá que el contenido de texto use el espacio restante */
+}
+.card-text-cta h2{
+  font-family: "Alfa Slab One", serif;
+  margin:0 0 12px;
+  color:var(--text-color);
+  font-size:28px;
+}
+.card-text-cta .desc{
+  color:var(--text-color);
+  margin-bottom:18px;
+  line-height:1.45;
+  font-family: "Lato", sans-serif;
+}
+
+/* Tarjeta de texto normal (sin boton) */
+.card-text-plain{
+  background:var(--cream-card);
+  padding:28px;
+  border-radius:36px;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  flex: 1 1 auto;
+}
+.card-text-plain h3{
+  font-family: "Alfa Slab One", serif;
+  margin:0 0 12px;
+  color:var(--text-color);
+  font-size:24px;
+}
+.card-text-plain .desc{
+  color:var(--text-color);
+  line-height:1.45;
+  font-family: "Lato", sans-serif;
+}
+
+/* Botones */
+.btn{
+  display:inline-block;
+  padding:12px 20px;
+  border-radius:8px;
+  font-weight:700;
+  border:0;
+  cursor:pointer;
+  font-family: "Lato", sans-serif;
+  text-decoration:none;
+  text-align:center;
+}
+.btn.primary{
+  background:var(--button-bg);
+  color:var(--button-text);
+}
+
+/* Footer */
+.site-footer{
+  background:var(--header-footer-bg);
+  color:var(--button-text);
+  padding:16px 0;
+}
+.footer-inner{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 20px;
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+}
+.credits{opacity:0.9}
+
+/* Responsive */
+/* En pantallas pequeñas dejamos que cada .card tenga su tamaño adaptado; las reglas flex permiten mantener el aspecto */
+@media (max-width:980px){
+  .nosotros-grid{
+    grid-template-columns: 1fr 1fr;
+    gap:20px;
+  }
+  .card-image-large{min-height:260px}
+  .card-image-small{min-height:200px}
+}
+@media (max-width:640px){
+  .header-inner{padding:12px 16px}
+  .nav-list{display:none}
+  .nav-toggle{display:block}
+  .nosotros-grid{
+    grid-template-columns: 1fr;
+    gap:20px;
+  }
+  .about-video{height:220px}
+  .footer-inner{flex-direction:column;gap:8px;align-items:center}
+  .nav-list.show{display:flex;flex-direction:column;background:var(--header-footer-bg);position:absolute;right:20px;top:72px;padding:12px;border-radius:8px}
+}

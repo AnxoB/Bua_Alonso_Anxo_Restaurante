@@ -1,0 +1,264 @@
+:root{
+  --header-footer-bg: #432815;    /* header/footer */
+  --page-bg: #D79423;             /* amarillo página */
+  --card-cream: #F3E6CF;          /* fondo claro tarjetas */
+  --text-color: #432815;          /* texto normal */
+  --button-bg: #8F2F20;           /* botones */
+  --button-text: #D79423;         /* texto botones y header/footer */
+  --card-radius: 28px;
+}
+
+/* Reset y base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--text-color);
+  background:var(--page-bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ===== Header / Navegación (necesario para cuando header se inyecta) ===== */
+.site-header{
+  background:var(--header-footer-bg);
+  color:var(--button-text);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.header-inner{
+  max-width:1100px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 20px;
+}
+.logo img{
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid var(--button-text);
+  background:var(--button-text);
+}
+
+/* Navegación */
+.main-nav{display:flex;align-items:center;gap:10px}
+.nav-toggle{
+  display:none;
+  background:transparent;
+  color:var(--button-text);
+  border:0;
+  font-size:22px;
+  cursor:pointer;
+}
+.nav-list{
+  display:flex;
+  list-style:none;
+  gap:26px;
+  margin:0;
+  padding:0;
+}
+.nav-list li{ margin:0; padding:0; }
+.nav-list a{
+  color:var(--button-text);
+  text-decoration:none;
+  font-weight:700;
+  letter-spacing:0.01em;
+  font-family: "Lato", sans-serif;
+}
+.nav-list a:hover{opacity:0.9}
+.nav-list a.is-active{
+  /* estilo visible para el enlace activo */
+  text-decoration:underline;
+  text-underline-offset:6px;
+}
+
+/* Mobile: ocultar lista y mostrar toggle; .show mostrará la lista */
+@media (max-width:640px){
+  .nav-list{display:none}
+  .nav-toggle{display:block}
+  .nav-list.show{
+    display:flex;
+    flex-direction:column;
+    background:var(--header-footer-bg);
+    position:absolute;
+    right:20px;
+    top:72px;
+    padding:12px;
+    border-radius:8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  }
+  .nav-list.show a{ display:block; padding:6px 0; }
+}
+
+/* ===== /Header Nav End ===== */
+
+/* Título principal */
+.page-title{
+  display:flex;
+  justify-content:center;
+  padding:28px 20px 8px;
+}
+.title-inner{
+  background:var(--card-cream);
+  padding:14px 28px;
+  border-radius:12px;
+  max-width:900px;
+  width:100%;
+  text-align:center;
+}
+.title-inner h1{
+  margin:0;
+  font-family: "Alfa Slab One", serif;
+  color:var(--text-color);
+  font-size:36px;
+}
+
+/* Secciones de la carta */
+.menu-section{
+  max-width:1100px;
+  margin:24px auto;
+  padding:0 20px 10px;
+}
+.section-heading{
+  text-align:center;
+  font-family: "Alfa Slab One", serif;
+  font-size:32px;
+  margin:18px 0 12px;
+  color:var(--text-color);
+}
+
+/* Grid de tarjetas */
+.cards{
+  display:grid;
+  gap:22px;
+}
+.grid-3{
+  grid-template-columns: repeat(3, 1fr);
+  align-items:start;
+}
+
+/* ===== Ajuste: cada .menu-card es UNA CAJA crema que contiene imagen + texto ===== */
+.menu-card{
+  background:var(--card-cream);          /* la caja crema */
+  border-radius:var(--card-radius);
+  padding:18px;
+  text-align:center;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:320px;                      /* altura mínima para consistencia */
+  box-shadow: 0 8px 14px rgba(0,0,0,0.08);
+}
+
+/* Imagen dentro de la caja: sin fondo extra, centrada y con su propio contenedor */
+.menu-card .menu-image{
+  width:100%;
+  height:180px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin-bottom:14px;
+  overflow:hidden;
+  border-radius:14px;
+  background:transparent; /* ya no usamos fondo crema aquí */
+}
+
+/* Imagen: adaptada al contenedor sin recortar de forma agresiva */
+.menu-card .menu-image img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+/* Texto dentro de la misma caja */
+.menu-card h3{
+  margin:8px 0 6px;
+  font-family: "Alfa Slab One", serif;
+  color:var(--text-color);
+  font-size:20px;
+}
+.menu-card .meta{
+  margin:0;
+  color:var(--text-color);
+  font-family: "Lato", sans-serif;
+  font-size:14px;
+  opacity:0.95;
+  line-height:1.4;
+}
+
+/* Placeholder / tarjeta vacía (si hace falta) */
+.menu-card.empty .menu-image{
+  background:linear-gradient(135deg,#f6e9d0 0%, #f0dcc1 100%);
+}
+
+/* Delivery banner */
+.delivery-banner{
+  max-width:1100px;
+  margin:28px auto 60px;
+  padding:0 20px;
+}
+.delivery-inner{
+  display:flex;
+  gap:20px;
+  background: #ECBC73;
+  border-radius:36px;
+  padding:28px;
+  align-items:center;
+}
+.delivery-illustration{ flex:0 0 280px; }
+.delivery-illustration img{ width:100%; height:auto; border-radius:12px; object-fit:cover; }
+.delivery-text{ flex:1; font-family:"Lato",sans-serif; color:var(--text-color); text-align:left; }
+
+/* Botones */
+.btn{
+  display:inline-block;
+  padding:12px 20px;
+  border-radius:8px;
+  font-weight:700;
+  border:0;
+  cursor:pointer;
+  font-family: "Lato", sans-serif;
+  text-decoration:none;
+  text-align:center;
+}
+.btn.primary{
+  background:var(--button-bg);
+  color:var(--button-text);
+}
+
+/* Footer (fragmento) styling kept for when inyectado */
+.site-footer{
+  background:var(--header-footer-bg);
+  color:var(--button-text);
+  padding:12px 0;
+}
+.footer-inner{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 20px;
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+}
+
+/* Responsive ajustes */
+@media (max-width:1100px){
+  .grid-3{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width:700px){
+  .grid-3{ grid-template-columns: 1fr; }
+  .delivery-inner{ flex-direction:column; align-items:center; text-align:center; }
+  .delivery-illustration{ width:60%; }
+  .title-inner h1{ font-size:28px; }
+  .header-inner{ padding:10px 14px; }
+  .menu-card{ min-height: auto; }
+  .menu-card .menu-image{ height:180px; }
+}
